@@ -1,0 +1,84 @@
+import time
+import os
+
+def clear():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+def animate(frames, delay=0.4):
+    for frame in frames:
+        clear()
+        print("===================================")
+        print("   ʕ•ᴥ•ʔ HAMSTER-OS TERMINAL       ")
+        print("===================================\n")
+        print(f"       {frame}\n")
+        time.sleep(delay)
+
+# Starting state
+happiness = 50
+energy = 80
+mood = "ʕ•ᴥ•ʔ"
+
+while True:
+    clear()
+    print("===================================")
+    print("   ʕ•ᴥ•ʔ HAMSTER-OS TERMINAL       ")
+    print("===================================\n")
+    print(f"       {mood}")
+    print(f"\n  Happiness: {happiness}%  |  Energy: {energy}%")
+    print("-----------------------------------")
+    print("  Commands: feed, pet, run, sleep, quit")
+    
+    cmd = input("\n  What do you want to do? > ").strip().lower()
+
+    if cmd == "feed":
+        animate([
+            "( ｡•ㅅ•｡ )   ᖭི༏ᖫྀ",
+            "(  ｡•ㅅ•｡)  ᖭི༏ᖫྀ",
+            "(   ｡•ㅅ•｡) ᖭི༏ᖫྀ",
+            "(   ｡•ㅅ•｡) nom!",
+            "ʕ≧ᴥ≦ʔ  *happy crunch*"
+        ])
+        happiness = min(100, happiness + 15)
+        energy = min(100, energy + 10)
+        mood = "ʕ •̀ω•́ʔっ"
+
+    elif cmd == "pet":
+        animate([
+            "ʕ•ᴥ•ʔ",
+            "ʕ ^ᴥ^ ʔ  *",
+            "ʕ≧ᴥ≦ʔ  *purr*",
+            "ʕ ^ᴥ^ ʔ  *"
+        ])
+        happiness = min(100, happiness + 10)
+        mood = "ʕ ^ᴥ^ ʔ"
+
+    elif cmd == "run":
+        if energy < 20:
+            mood = "ʕ – ᴥ – ʔ  (too tired...)"
+        else:
+            animate([
+                "₍ᐢ..ᐢ₎~  ( ↻ )",
+                "₍ᐢ..ᐢ₎~~ ( ↻ )",
+                "₍ᐢ..ᐢ₎~~~( ↻ )",
+                "＼ʕ •ᴥ•ʔ／  wheee!"
+            ], delay=0.35)
+            energy = max(0, energy - 20)
+            happiness = min(100, happiness + 10)
+            mood = "ʕ•̀ᴥ•́ʔو"
+
+    elif cmd == "sleep":
+        animate([
+            "ʕ•ᴥ•ʔ",
+            "ʕ - ᴥ - ʔ  z",
+            "ʕ – ᴥ – ʔ  zZ",
+            "ʕ – ᴥ – ʔ  zZz"
+        ], delay=0.6)
+        energy = 100
+        mood = "ʕ – ᴥ – ʔ zZz"
+
+    elif cmd == "quit":
+        print("\n       ＼ʕ •ᴥ•ʔ／ Bye-bye!\n")
+        break
+
+    else:
+        mood = "ʕ⊙ᴥ⊙ʔ ? (try: feed, pet, run, sleep)"
